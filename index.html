@@ -1,235 +1,346 @@
 
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SCAMMER TRACKER PRO</title>
-<style>
-*{box-sizing:border-box}
-body{
- margin:0;background:#050a08;color:#00ff88;
- font-family:monospace;padding:15px;
-}
-.container{max-width:850px;margin:auto}
-header{
- border:1px solid #00ff88;padding:20px;
- text-align:center;box-shadow:0 0 15px #00ff8844;
-}
-h1{font-size:25px;text-shadow:0 0 12px #00ff88}
-.status{color:#7cffb5;font-size:12px}
-.card{
- background:#09130f;border:1px solid #087c49;
- padding:17px;margin-top:15px;border-radius:8px;
-}
-h3{color:#00ff88;margin-top:0}
-input,textarea{
- width:100%;padding:13px;margin:7px 0;
- background:#020805;color:#00ff88;
- border:1px solid #087c49;border-radius:5px;
- outline:none;
-}
-button{
- background:#00ff88;color:#001b0e;
- border:0;padding:12px 16px;
- margin-top:8px;font-weight:bold;
- cursor:pointer;border-radius:4px;
-}
-button:hover{background:#aaffcf}
-.result{
- background:#020805;padding:12px;
- margin-top:10px;border-left:3px solid #00ff88;
- overflow-wrap:anywhere;
-}
-small{color:#7aab92}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Welcome to Aries Zidny's personal website. Explore technology, software, and digital projects.">
+    <meta name="theme-color" content="#080d1b">
+    <title>Aries Zidny — Digital Creator</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #080d1b;
+            color: #f8fafc;
+            line-height: 1.7;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .container {
+            width: min(1100px, 90%);
+            margin: auto;
+        }
+
+        header {
+            padding: 22px 0;
+            border-bottom: 1px solid #1e293b;
+            position: sticky;
+            top: 0;
+            background: rgba(8,13,27,.94);
+            backdrop-filter: blur(12px);
+            z-index: 10;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .logo span {
+            color: #38bdf8;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            color: #cbd5e1;
+            font-size: 14px;
+        }
+
+        .nav-links a:hover {
+            color: #38bdf8;
+        }
+
+        .hero {
+            min-height: 590px;
+            display: flex;
+            align-items: center;
+            padding: 90px 0;
+            background:
+                radial-gradient(ellipse at 80% 30%, #12345b 0%, transparent 45%),
+                radial-gradient(ellipse at 15% 80%, #172554 0%, transparent 45%);
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 7px 15px;
+            border: 1px solid #2563eb;
+            border-radius: 30px;
+            color: #7dd3fc;
+            font-size: 12px;
+            letter-spacing: 1px;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 {
+            font-size: clamp(42px, 7vw, 76px);
+            line-height: 1.1;
+            letter-spacing: -3px;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 span {
+            color: #38bdf8;
+        }
+
+        .hero p {
+            color: #94a3b8;
+            max-width: 620px;
+            font-size: 17px;
+            margin-bottom: 32px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 13px 24px;
+            border-radius: 8px;
+            background: #0284c7;
+            color: white;
+            font-weight: bold;
+            transition: .3s;
+        }
+
+        .btn:hover {
+            background: #0369a1;
+            transform: translateY(-3px);
+        }
+
+        section {
+            padding: 85px 0;
+        }
+
+        .section-title {
+            font-size: 34px;
+            margin-bottom: 12px;
+        }
+
+        .section-desc {
+            color: #94a3b8;
+            margin-bottom: 35px;
+        }
+
+        .about {
+            color: #cbd5e1;
+            max-width: 750px;
+        }
+
+        .projects {
+            background: #0d1528;
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 20px;
+        }
+
+        .project-card {
+            padding: 28px;
+            border: 1px solid #26364f;
+            background: #111c32;
+            border-radius: 14px;
+            transition: .3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-6px);
+            border-color: #38bdf8;
+        }
+
+        .project-card .icon {
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .project-card h3 {
+            margin-bottom: 10px;
+        }
+
+        .project-card p {
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        .contact {
+            text-align: center;
+        }
+
+        .contact p {
+            color: #94a3b8;
+            margin: 15px 0 25px;
+        }
+
+        footer {
+            border-top: 1px solid #1e293b;
+            padding: 25px 0;
+            text-align: center;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        @media(max-width: 600px) {
+            .nav-links {
+                gap: 12px;
+                font-size: 12px;
+            }
+
+            .hero {
+                min-height: 500px;
+            }
+
+            .hero h1 {
+                letter-spacing: -2px;
+            }
+
+            section {
+                padding: 65px 0;
+            }
+        }
+    </style>
 </head>
+
 <body>
-<div class="container">
 
 <header>
-<h1>☠ SCAMMER TRACKER PRO</h1>
-<div class="status">CYBER SECURITY DASHBOARD</div>
-<p>● SYSTEM ONLINE</p>
-<div class="sub">By: Saipon Niru Jin</div>
+    <div class="container">
+        <nav>
+            <a href="#" class="logo">ARIES<span>ZIDNY.</span></a>
+
+            <div class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#projects">Projects</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </nav>
+    </div>
 </header>
 
-<div class="card">
-<h3>01 / PHONE ANALYZER</h3>
-<input id="phone" placeholder="Masukkan nomor telepon">
-<button onclick="checkPhone()">ANALYZE NUMBER</button>
-<div id="phoneResult" class="result">
-Menunggu input...
-</div>
-</div>
+<main>
+    <section class="hero" id="home">
+        <div class="container">
+            <span class="tag">WELCOME TO MY DIGITAL WORLD</span>
 
-<div class="card">
-<h3>02 / PUBLIC IP ANALYZER</h3>
-<input id="ip" placeholder="Masukkan alamat IP publik">
-<button onclick="checkIP()">ANALYZE IP</button>
-<div id="ipResult" class="result">
-Menunggu input...
-</div>
-</div>
+            <h1>Hello, I'm<br><span>Aries Zidny.</span></h1>
 
-<div class="card">
-<h3>03 / FAKE ACCOUNT CHECKER</h3>
-<input id="username" placeholder="Username akun">
-<input id="profile" placeholder="Link profil akun">
-<button onclick="checkAccount()">CHECK ACCOUNT</button>
-<div id="accountResult" class="result">
-Menunggu input...
-</div>
-</div>
+            <p>
+                Exploring technology, building digital experiences,
+                and creating useful software solutions for the future.
+            </p>
 
-<div class="card">
-<h3>04 / SCAM EVIDENCE LOGGER</h3>
-<input id="reportPhone" placeholder="Nomor terduga penipu">
-<input id="reportUser" placeholder="Username">
-<textarea id="evidence" placeholder="Tuliskan kronologi dan bukti..."></textarea>
-<button onclick="saveReport()">SAVE REPORT</button>
-<button onclick="exportReports()">EXPORT JSON</button>
-<div id="reports"></div>
-</div>
+            <a href="#projects" class="btn">Explore My Projects →</a>
+        </div>
+    </section>
 
-<div class="card">
-<h3>05 / SYSTEM LOG</h3>
-<div id="logs">[SYSTEM] Dashboard initialized.</div>
-</div>
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">About Me</h2>
+            <p class="section-desc">A little introduction.</p>
 
-</div>
+            <div class="about">
+                Welcome to my personal website.
+                This is my digital space to share projects,
+                technology experiments, ideas, and creative work.
+
+                <br><br>
+
+                I enjoy learning about web development,
+                software engineering, and digital innovation.
+            </div>
+        </div>
+    </section>
+
+    <section class="projects" id="projects">
+        <div class="container">
+            <h2 class="section-title">My Projects</h2>
+            <p class="section-desc">
+                Some digital projects and ideas.
+            </p>
+
+            <div class="project-grid">
+
+                <div class="project-card">
+                    <div class="icon">🛒</div>
+                    <h3>ZIDPOS</h3>
+                    <p>
+                        A modern point of sale system
+                        for retail and business management.
+                    </p>
+                </div>
+
+                <div class="project-card">
+                    <div class="icon">💻</div>
+                    <h3>ZIDNY Studio</h3>
+                    <p>
+                        A digital publishing and
+                        content management platform.
+                    </p>
+                </div>
+
+                <div class="project-card">
+                    <div class="icon">🌐</div>
+                    <h3>ZIDNY Apps</h3>
+                    <p>
+                        A collection of useful digital
+                        applications and web tools.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2 class="section-title">Let's Connect</h2>
+
+            <p>
+                Thank you for visiting my personal website.
+                Stay curious and keep creating.
+            </p>
+
+            <a href="https://github.com/arieszidny"
+               class="btn" target="_blank" rel="noopener">
+                Visit My GitHub →
+            </a>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container">
+        © <span id="year"></span> Arie Zidny.
+        All Rights Reserved.
+    </div>
+</footer>
 
 <script>
-let reports = JSON.parse(
- localStorage.getItem("scamReports") || "[]"
-);
-
-function log(message){
- document.getElementById("logs").innerHTML +=
- "<br>[LOG] " + message;
-}
-
-function checkPhone(){
- let p=document.getElementById("phone").value.trim();
- let clean=p.replace(/[\s-]/g,"");
-
- if(!/^\+?[0-9]{8,15}$/.test(clean)){
-  document.getElementById("phoneResult").innerText=
-  "Format nomor tidak valid.";
-  return;
- }
-
- document.getElementById("phoneResult").innerHTML=
- "Nomor: "+clean+
- "<br>Format: Valid secara struktur"+
- "<br><small>Ini bukan bukti bahwa nomor tersebut penipu.</small>";
-
- log("Phone format checked.");
-}
-
-async function checkIP(){
- let ip=document.getElementById("ip").value.trim();
- let out=document.getElementById("ipResult");
-
- if(!ip){
-  out.innerText="Masukkan alamat IP.";
-  return;
- }
-
- out.innerText="Memeriksa alamat IP...";
-
- try{
-  let r=await fetch(
-   "https://ipwho.is/"+encodeURIComponent(ip)
-  );
-  let d=await r.json();
-
-  if(!d.success) throw Error("IP tidak valid");
-
-  out.innerHTML=
-   "IP: "+d.ip+
-   "<br>Negara: "+d.country+
-   "<br>Wilayah: "+d.region+
-   "<br>Kota: "+d.city+
-   "<br>ISP: "+d.connection.isp+
-   "<br><small>Perkiraan lokasi jaringan, bukan lokasi GPS atau alamat rumah.</small>";
-
-  log("Public IP analyzed.");
- }catch(e){
-  out.innerText="Gagal memeriksa IP. Periksa koneksi.";
- }
-}
-
-function checkAccount(){
- let u=document.getElementById("username").value.trim();
- let p=document.getElementById("profile").value.trim();
-
- let valid=false;
- try{
-  let url=new URL(p);
-  valid=["http:","https:"].includes(url.protocol);
- }catch(e){}
-
- document.getElementById("accountResult").innerHTML=
- "Username: "+(u||"-")+
- "<br>Link profil: "+(valid?"Format URL valid":"URL belum valid")+
- "<br><small>Pemeriksaan ini belum membuktikan keaslian akun.</small>";
-
- log("Account information checked.");
-}
-
-function saveReport(){
- let item={
-  phone:document.getElementById("reportPhone").value,
-  username:document.getElementById("reportUser").value,
-  evidence:document.getElementById("evidence").value,
-  date:new Date().toLocaleString()
- };
-
- if(!item.phone&&!item.username&&!item.evidence){
-  alert("Isi data laporan terlebih dahulu.");
-  return;
- }
-
- reports.push(item);
- localStorage.setItem("scamReports",JSON.stringify(reports));
- showReports();
- log("Evidence report saved.");
-}
-
-function showReports(){
- document.getElementById("reports").innerHTML=
- reports.map((r,i)=>
- `<div class="result">
- <b>REPORT #${i+1}</b><br>
- Nomor: ${escapeHTML(r.phone)}<br>
- Username: ${escapeHTML(r.username)}<br>
- Bukti: ${escapeHTML(r.evidence)}<br>
- Tanggal: ${escapeHTML(r.date)}
- </div>`
- ).join("");
-}
-
-function escapeHTML(s){
- return String(s).replace(/[&<>"']/g,c=>({
- "&":"&amp;","<":"&lt;",">":"&gt;",
- '"':"&quot;","'":"&#39;"
- })[c]);
-}
-
-function exportReports(){
- let blob=new Blob(
-  [JSON.stringify(reports,null,2)],
-  {type:"application/json"}
- );
- let a=document.createElement("a");
- a.href=URL.createObjectURL(blob);
- a.download="scam-reports.json";
- a.click();
- URL.revokeObjectURL(a.href);
-}
-
-showReports();
+    document.getElementById("year").textContent =
+        new Date().getFullYear();
 </script>
+
 </body>
 </html>
